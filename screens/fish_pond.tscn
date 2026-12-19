@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Materials/EA_Water_Lagoon.tres" id="1_g0qcd"]
+[ext_resource type="PackedScene" path="res://screens/fish.tscn" id="2_l370p"]
+[ext_resource type="Script" path="res://code/fish.gd" id="3_np0eo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6i2js"]
+albedo_color = Color(0.16, 0.19, 0.16, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_ow0sg"]
+size = Vector3(12.4, 0.6, 12.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kiimd"]
+size = Vector3(12.4, 0.6, 12.4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wvi87"]
+size = Vector2(12, 12)
+subdivide_width = 28
+subdivide_depth = 28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7d1bv"]
+albedo_color = Color(0.33, 0.32, 0.29, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_3yosg"]
+size = Vector3(13.4, 0.5, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uq4mc"]
+size = Vector3(13.4, 0.5, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7htqv"]
+size = Vector3(0.7, 0.5, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k4wo2"]
+size = Vector3(0.7, 0.5, 12)
+
+[node name="FishPond" type="Node3D" unique_id=1263331196]
+
+[node name="PondFloor" type="StaticBody3D" parent="." unique_id=1465182525]
+
+[node name="FloorMesh" type="MeshInstance3D" parent="PondFloor" unique_id=2080705666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.15, 0)
+material_override = SubResource("StandardMaterial3D_6i2js")
+mesh = SubResource("BoxMesh_ow0sg")
+
+[node name="FloorShape" type="CollisionShape3D" parent="PondFloor" unique_id=106658914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.15, 0)
+shape = SubResource("BoxShape3D_kiimd")
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=1977267730]
+material_override = ExtResource("1_g0qcd")
+mesh = SubResource("PlaneMesh_wvi87")
+
+[node name="Rim" type="Node3D" parent="." unique_id=449019112]
+
+[node name="RimNorth" type="MeshInstance3D" parent="Rim" unique_id=1348648823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 6.35)
+material_override = SubResource("StandardMaterial3D_7d1bv")
+mesh = SubResource("BoxMesh_3yosg")
+
+[node name="RimSouth" type="MeshInstance3D" parent="Rim" unique_id=1365119883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -6.35)
+material_override = SubResource("StandardMaterial3D_7d1bv")
+mesh = SubResource("BoxMesh_uq4mc")
+
+[node name="RimEast" type="MeshInstance3D" parent="Rim" unique_id=1236997248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, 0.05, 0)
+material_override = SubResource("StandardMaterial3D_7d1bv")
+mesh = SubResource("BoxMesh_7htqv")
+
+[node name="RimWest" type="MeshInstance3D" parent="Rim" unique_id=671824744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 0.05, 0)
+material_override = SubResource("StandardMaterial3D_7d1bv")
+mesh = SubResource("BoxMesh_k4wo2")
+
+[node name="Fish1" type="Node3D" parent="." unique_id=1256100799 instance=ExtResource("2_l370p")]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -1.8, -0.7, 1.4)
+script = ExtResource("3_np0eo")
+fish_length_m = 0.95
+cruise_speed = 1.1
+dash_speed = 4.0
+
+[node name="Fish2" type="Node3D" parent="." unique_id=1033069245 instance=ExtResource("2_l370p")]
+transform = Transform3D(-0.90630776, 0, 0.42261833, 0, 1, 0, -0.42261833, 0, -0.90630776, 2.1, -0.9, -1.2)
+script = ExtResource("3_np0eo")
+fish_length_m = 1.15
+cruise_speed = 1.35
+dash_speed = 5.2
+
+[node name="Fish3" type="Node3D" parent="." unique_id=1401320293 instance=ExtResource("2_l370p")]
+transform = Transform3D(0.34202015, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, 0.34202015, -0.6, -0.6, -2.4)
+script = ExtResource("3_np0eo")
+fish_length_m = 1.35
+cruise_speed = 1.25
+dash_speed = 4.6

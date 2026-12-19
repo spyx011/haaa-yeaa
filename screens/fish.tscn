@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dsobvm0wneu54"]
+
+[ext_resource type="Script" uid="uid://bwngiiqr64pr" path="res://code/fish.gd" id="1_fish"]
+[ext_resource type="PackedScene" uid="uid://dellnrx2ltvdl" path="res://asstes/fish/fishy3.fbx" id="2_model"]
+[ext_resource type="Script" uid="uid://cp0q6cbe3q3we" path="res://code/camera_3d.gd" id="3_jky2a"]
+
+[node name="Fish" type="Node3D" unique_id=696966469]
+script = ExtResource("1_fish")
+
+[node name="Wobble" type="Node3D" parent="." unique_id=1594809952]
+
+[node name="Model" parent="Wobble" unique_id=1846773102 instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1903797728]
+script = ExtResource("3_jky2a")
